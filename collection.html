@@ -166,6 +166,33 @@ a{color:inherit}
   .wtf-collection-header h1{font-size:34px}
   .wtf-collection-desc{font-size:14px}
 }
+
+/* Prop cabinet */
+.wtf-prop-wrap{--card:#fff;--line:rgba(106,101,96,.18);--mute:#6a6560;--gold:#C9A84C;--ink:#1a1a1a;--panel:#24272a;--wood:#6e4325;--wood-hi:#94603a;--wood-lo:#3f2414;max-width:1040px;margin:2.25rem auto 0;padding:0 1.5rem}
+.wtf-prop-wrap h2.wtf-prop-sub{font-family:'Playfair Display',serif;font-size:20px;color:#1a1a1a;margin:0 0 1rem;text-align:center}
+.wtf-prop-plac{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:18px;min-height:112px}
+.wtf-prop-no{font-family:"Playfair Display",serif;font-weight:700;font-size:40px;line-height:1;color:var(--gold);min-width:3ch}
+.wtf-prop-no small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.wtf-prop-plac h3{font-family:'Playfair Display',serif;font-weight:700;color:var(--ink);line-height:1.1;margin:0;font-size:clamp(21px,3vw,26px)}
+.wtf-prop-meta{color:var(--mute);margin:4px 0 0;font-size:15px}
+.wtf-prop-go{justify-self:end;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--gold);padding:10px 0 2px;white-space:nowrap}
+.wtf-prop-go:hover{color:#8a6d22}
+.wtf-prop-go[hidden]{display:none}
+@media(max-width:600px){.wtf-prop-plac{grid-template-columns:auto minmax(0,1fr)}.wtf-prop-go{grid-column:1/-1;justify-self:start}}
+.wtf-prop-case{background:var(--wood);padding:14px 14px 0;border-radius:6px 6px 2px 2px;box-shadow:0 30px 40px -24px rgba(0,0,0,.55),inset 0 0 0 2px var(--wood-lo);background-image:linear-gradient(90deg,rgba(255,255,255,.06),transparent 30%,transparent 70%,rgba(0,0,0,.12))}
+.wtf-prop-case-in{background:var(--panel);background-image:radial-gradient(ellipse 60% 120px at 50% 0,rgba(255,236,200,.16),transparent),linear-gradient(rgba(0,0,0,.25),transparent 24px);box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.wtf-prop-row{display:flex;justify-content:space-around;align-items:flex-end;gap:8px;padding:34px 12px 0;min-height:190px;background:radial-gradient(ellipse 50% 90px at 50% 0,rgba(255,236,200,.10),transparent)}
+.wtf-prop-board{height:20px;background:linear-gradient(var(--wood-hi),var(--wood) 40%,var(--wood-lo));box-shadow:0 10px 14px -6px rgba(0,0,0,.7);position:relative;z-index:1}
+.wtf-prop-foot{height:16px;background:var(--wood-lo)}
+.wtf-prop-it{position:relative;display:flex;flex-direction:column;align-items:center;width:104px;flex:0 0 auto;text-decoration:none;color:inherit;outline:none;-webkit-tap-highlight-color:transparent}
+.wtf-prop-it svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 4px rgba(0,0,0,.45));transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s}
+.wtf-prop-it:hover svg,.wtf-prop-it:focus-visible svg,.wtf-prop-it.sel svg{transform:translateY(-10px) rotate(-2deg);filter:drop-shadow(0 16px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(255,230,190,.25))}
+.wtf-prop-tag{position:absolute;bottom:-17px;z-index:2;background:#f6f1e4;color:#2a241c;font-size:11px;font-weight:600;padding:1px 6px;border-radius:1px;box-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap}
+.wtf-prop-tag.bonus{background:#C9A84C;color:#1a1a1a}
+.wtf-prop-it:focus-visible .wtf-prop-tag,.wtf-prop-it.sel .wtf-prop-tag{outline:2px solid var(--gold);outline-offset:1px}
+@media(max-width:600px){.wtf-prop-it{width:84px}.wtf-prop-row{min-height:150px;padding-top:26px}}
+.wtf-prop-credit{color:var(--mute);font-size:13px;margin:22px 0 0;text-align:center;letter-spacing:.03em}
+@media (prefers-reduced-motion:reduce){.wtf-prop-it svg{transition:none}}
 </style>
 </head>
 <body>
@@ -198,6 +225,21 @@ a{color:inherit}
     </label>
   </div>
 </div>
+
+<!-- Prop cabinet -->
+<section class="wtf-prop-wrap" aria-label="Prop cabinet">
+  <h2 class="wtf-prop-sub">One object from each film</h2>
+  <div class="wtf-prop-plac" aria-live="polite">
+    <div class="wtf-prop-no" id="wtf-prop-no"><small>Spine</small>#</div>
+    <div>
+      <h3 id="wtf-prop-title">Why This Film?</h3>
+      <p class="wtf-prop-meta" id="wtf-prop-meta">Exploring the Criterion Collection, one spine at a time. Hover over an object, or tap it on a phone.</p>
+    </div>
+    <a class="wtf-prop-go" id="wtf-prop-go" href="#" hidden>Listen to the episode &rarr;</a>
+  </div>
+  <div class="wtf-prop-case"><div class="wtf-prop-case-in" id="wtf-prop-rows"></div><div class="wtf-prop-foot"></div></div>
+  <p class="wtf-prop-credit" id="wtf-prop-count"></p>
+</section>
 
 <!-- Coverage breakdown -->
 <div class="wtf-coverage">
@@ -364,29 +406,31 @@ a{color:inherit}
 (function buildCollection() {
   var TOTAL = 1349;
   var episodes = [
-    { spine: 387,  title: "La Jetée",                         dir: "Chris Marker",        year: 1962, guest: "Dr. Dennis Weiss",  runtime: "28m",     cover: "images/la-jetee.jpg",                  link: "episodes/la-jetee.html" },
-    { spine: 271,  title: "Touchez pas au grisbi",            dir: "Jacques Becker",      year: 1954, guest: "Ginette Vincendeau", runtime: "1h 34m", cover: "images/touchez-pas-au-grisbi.jpg",     link: "episodes/touchez-pas-au-grisbi.html" },
-    { spine: 905,  title: "The Breakfast Club",               dir: "John Hughes",         year: 1985, guest: "Ciara Moloney",     runtime: "1h 37m", cover: "images/the-breakfast-club.jpg",        link: "episodes/the-breakfast-club.html" },
-    { spine: 1185, title: "After Hours",                      dir: "Martin Scorsese",     year: 1985, guest: "Sheila O'Malley",   runtime: "1h 37m", cover: "images/after-hours.jpg",               link: "episodes/after-hours.html" },
-    { spine: 1248, title: "Winchester '73",                   dir: "Anthony Mann",        year: 1950, guest: "Brady Crytzer",     runtime: "1h 32m", cover: "images/winchester-73.jpg",             link: "episodes/winchester-73.html" },
-    { spine: 654,  title: "Repo Man",                         dir: "Alex Cox",            year: 1984, guest: "James Chestnut",    runtime: "1h 32m", cover: "images/repo-man.jpg",                  link: "episodes/repo-man.html" },
-    { spine: 1293, title: "Pee-wee's Big Adventure",          dir: "Tim Burton",          year: 1985, guest: "Jesse Thorn",       runtime: "1h 31m", cover: "images/pee-wees-big-adventure.jpg",    link: "episodes/pee-wees-big-adventure.html" },
-    { spine: 536,  title: "The Thin Red Line",                dir: "Terrence Malick",     year: 1998, guest: "Jared Frederick",   runtime: "2h 51m", cover: "images/the-thin-red-line.jpg",         link: "episodes/thin-red-line.html" },
-    { spine: 157,  title: "The Royal Tenenbaums",             dir: "Wes Anderson",        year: 2001, guest: "Chris Cook",        runtime: "1h 50m", cover: "images/the-royal-tenenbaums.jpg",      link: "episodes/royal-tenenbaums.html" },
-    { spine: 267,  title: "Kagemusha",                        dir: "Akira Kurosawa",      year: 1980, guest: "Michael Repsch",    runtime: "2h 42m", cover: "images/Kagemusha.jpg",                 link: "episodes/kagemusha.html" },
-    { spine: 1201, title: "Guillermo del Toro's Pinocchio",   dir: "del Toro & Gustafson",year: 2022, guest: "Caleb Tyson",       runtime: "1h 57m", cover: "images/guillermo-del-toros-pinocchio.jpg", link: "episodes/guillermo-del-toro-pinocchio.html" },
-    { spine: 1199, title: "La cérémonie",                     dir: "Claude Chabrol",      year: 1995, guest: "Girish Shambu",     runtime: "1h 53m", cover: "images/la ceremonie.jpg",              link: "episodes/la-ceremonie.html" },
-    { spine: 1298, title: "Birth",                             dir: "Jonathan Glazer",     year: 2004, guest: "Carlos Aguilar",    runtime: "1h 40m", cover: "images/birth.jpg",                     link: "episodes/birth.html" },
-    { spine: 56,   title: "The 39 Steps",                      dir: "Alfred Hitchcock",    year: 1935, guest: "Sid Gottlieb",      runtime: "1h 26m", cover: "images/the-39-steps.jpg",              link: "episodes/the-39-steps.html" },
-    { spine: 999,  title: "Matewan",                           dir: "John Sayles",         year: 1987, guest: "Jack Ryan",         runtime: "2h 13m", cover: "images/matewan.jpg",                   link: "episodes/matewan.html" },
-    { spine: 1086, title: "Deep Cover",                        dir: "Bill Duke",           year: 1992, guest: "Michael B. Gillespie", runtime: "1h 47m", cover: "images/deep-cover.jpg",              link: "episodes/deep-cover.html" },
-    { spine: 44,   title: "The Red Shoes",                     dir: "Powell & Pressburger", year: 1948, guest: "Pamela Hutchinson", runtime: "2h 13m", cover: "images/the-red-shoes.jpg",         link: "episodes/the-red-shoes.html" },
-    { spine: 1202, title: "Lone Star",                          dir: "John Sayles",         year: 1996, guest: "Domino R. Perez",   runtime: "2h 15m", cover: "images/lone-star.jpg",              link: "episodes/lone-star.html" },
-    { spine: 1157, title: "Daisies",                            dir: "Věra Chytilová",      year: 1966, guest: "Maggie Hennefeld",  runtime: "1h 15m", cover: "images/daisies.jpg",                link: "episodes/daisies.html" },
-    { spine: 1203, title: "Saute ma ville",                     dir: "Chantal Akerman",     year: 1968, guest: "Maggie Hennefeld",  runtime: "13m",    cover: "images/saute-ma-ville.jpg",         link: "episodes/saute-ma-ville.html" },
-    { spine: 1306, title: "Point Blank",                         dir: "John Boorman",        year: 1967, guest: "Geoff Dyer",        runtime: "1h 32m", cover: "images/point-blank.jpg",            link: "episodes/point-blank.html" },
-    { spine: 94,   title: "I Know Where I'm Going!",             dir: "Powell & Pressburger", year: 1945, guest: "Ian Christie",     runtime: "1h 32m", cover: "images/i-know-where-im-going.jpg",  link: "episodes/i-know-where-im-going.html" }
+    { spine: 387,  title: "La Jetée",                         dir: "Chris Marker",        year: 1962, guest: "Dr. Dennis Weiss",  runtime: "28m",     cover: "images/la-jetee.jpg",                  link: "episodes/la-jetee.html", obj: "photo" },
+    { spine: 271,  title: "Touchez pas au grisbi",            dir: "Jacques Becker",      year: 1954, guest: "Ginette Vincendeau", runtime: "1h 34m", cover: "images/touchez-pas-au-grisbi.jpg",     link: "episodes/touchez-pas-au-grisbi.html", obj: "gold" },
+    { spine: 905,  title: "The Breakfast Club",               dir: "John Hughes",         year: 1985, guest: "Ciara Moloney",     runtime: "1h 37m", cover: "images/the-breakfast-club.jpg",        link: "episodes/the-breakfast-club.html", obj: "bag" },
+    { spine: 1185, title: "After Hours",                      dir: "Martin Scorsese",     year: 1985, guest: "Sheila O'Malley",   runtime: "1h 37m", cover: "images/after-hours.jpg",               link: "episodes/after-hours.html", obj: "truck" },
+    { spine: 1248, title: "Winchester '73",                   dir: "Anthony Mann",        year: 1950, guest: "Brady Crytzer",     runtime: "1h 32m", cover: "images/winchester-73.jpg",             link: "episodes/winchester-73.html", obj: "rifle" },
+    { spine: 654,  title: "Repo Man",                         dir: "Alex Cox",            year: 1984, guest: "James Chestnut",    runtime: "1h 32m", cover: "images/repo-man.jpg",                  link: "episodes/repo-man.html", obj: "can" },
+    { spine: 1293, title: "Pee-wee's Big Adventure",          dir: "Tim Burton",          year: 1985, guest: "Jesse Thorn",       runtime: "1h 31m", cover: "images/pee-wees-big-adventure.jpg",    link: "episodes/pee-wees-big-adventure.html", obj: "bike" },
+    { spine: 536,  title: "The Thin Red Line",                dir: "Terrence Malick",     year: 1998, guest: "Jared Frederick",   runtime: "2h 51m", cover: "images/the-thin-red-line.jpg",         link: "episodes/thin-red-line.html", obj: "helmet" },
+    { spine: 157,  title: "The Royal Tenenbaums",             dir: "Wes Anderson",        year: 2001, guest: "Chris Cook",        runtime: "1h 50m", cover: "images/the-royal-tenenbaums.jpg",      link: "episodes/royal-tenenbaums.html", obj: "racket" },
+    { spine: 267,  title: "Kagemusha",                        dir: "Akira Kurosawa",      year: 1980, guest: "Michael Repsch",    runtime: "2h 42m", cover: "images/Kagemusha.jpg",                 link: "episodes/kagemusha.html", obj: "fan" },
+    { spine: 1201, title: "Guillermo del Toro's Pinocchio",   dir: "del Toro & Gustafson",year: 2022, guest: "Caleb Tyson",       runtime: "1h 57m", cover: "images/guillermo-del-toros-pinocchio.jpg", link: "episodes/guillermo-del-toro-pinocchio.html", obj: "cone" },
+    { spine: 1199, title: "La cérémonie",                     dir: "Claude Chabrol",      year: 1995, guest: "Girish Shambu",     runtime: "1h 53m", cover: "images/la ceremonie.jpg",              link: "episodes/la-ceremonie.html", obj: "shotgun" },
+    { spine: 1298, title: "Birth",                             dir: "Jonathan Glazer",     year: 2004, guest: "Carlos Aguilar",    runtime: "1h 40m", cover: "images/birth.jpg",                     link: "episodes/birth.html", obj: "letters" },
+    { spine: 56,   title: "The 39 Steps",                      dir: "Alfred Hitchcock",    year: 1935, guest: "Sid Gottlieb",      runtime: "1h 26m", cover: "images/the-39-steps.jpg",              link: "episodes/the-39-steps.html", obj: "cuffs" },
+    { spine: 999,  title: "Matewan",                           dir: "John Sayles",         year: 1987, guest: "Jack Ryan",         runtime: "2h 13m", cover: "images/matewan.jpg",                   link: "episodes/matewan.html", obj: "miner" },
+    { spine: 1086, title: "Deep Cover",                        dir: "Bill Duke",           year: 1992, guest: "Michael B. Gillespie", runtime: "1h 47m", cover: "images/deep-cover.jpg",              link: "episodes/deep-cover.html", obj: "brick" },
+    { spine: 44,   title: "The Red Shoes",                     dir: "Powell & Pressburger", year: 1948, guest: "Pamela Hutchinson", runtime: "2h 13m", cover: "images/the-red-shoes.jpg",         link: "episodes/the-red-shoes.html", obj: "shoes" },
+    { spine: 1202, title: "Lone Star",                          dir: "John Sayles",         year: 1996, guest: "Domino R. Perez",   runtime: "2h 15m", cover: "images/lone-star.jpg",              link: "episodes/lone-star.html", obj: "star" },
+    { spine: 1157, title: "Daisies",                            dir: "Věra Chytilová",      year: 1966, guest: "Maggie Hennefeld",  runtime: "1h 15m", cover: "images/daisies.jpg",                link: "episodes/daisies.html", obj: "daisies" },
+    { spine: 1203, title: "Saute ma ville",                     dir: "Chantal Akerman",     year: 1968, guest: "Maggie Hennefeld",  runtime: "13m",    cover: "images/saute-ma-ville.jpg",         link: "episodes/saute-ma-ville.html", obj: "polish", bonus: true },
+    { spine: 1306, title: "Point Blank",                         dir: "John Boorman",        year: 1967, guest: "Geoff Dyer",        runtime: "1h 32m", cover: "images/point-blank.jpg",            link: "episodes/point-blank.html", obj: "cash" },
+    { spine: 94,   title: "I Know Where I'm Going!",             dir: "Powell & Pressburger", year: 1945, guest: "Ian Christie",     runtime: "1h 32m", cover: "images/i-know-where-im-going.jpg",  link: "episodes/i-know-where-im-going.html", obj: "whirlpool" }
   ];
+
+  window.wtfEpisodes = episodes;
 
   var bySpine = {};
   episodes.forEach(function (e) { bySpine[e.spine] = e; });
@@ -595,6 +639,86 @@ a{color:inherit}
     setHidden(shelf, '.wtf-spine.uncovered', on);
     setHidden(miniShelf, '.wtf-mini-spine:not(.covered)', on);
   });
+})();
+</script>
+<script>
+// Prop cabinet: fed from the same `episodes` array as the spine wall (window.wtfEpisodes).
+(function propCabinet(){
+const EPS=window.wtfEpisodes;
+let n=0;EPS.forEach(e=>{if(e.bonus)e.ep=null;else e.ep=++n});
+const daisy=(x,y,r)=>{let p='';for(let i=0;i<12;i++)p+=`<ellipse cx="${x}" cy="${y-r}" rx="${r*.28}" ry="${r*.62}" fill="#fff" stroke="#ddd" stroke-width=".4" transform="rotate(${i*30} ${x} ${y})"/>`;return p+`<circle cx="${x}" cy="${y}" r="${r*.38}" fill="#f2b705"/>`};
+const cone=()=>{
+  // diamond scales wrapped around an egg-shaped body, shaded darker toward the edges so it reads round
+  const cx=50,top=28,bot=114,R=25,rows=13,mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-t)+parseInt(b.substr(i+1,2),16)*t).toString(16).padStart(2,'0')).join('');
+  const rad=t=>t<.66?R*Math.pow(Math.sin(Math.PI/2*t/.66),.85):R*Math.sqrt(Math.max(0,1-Math.pow((t-.66)/.36,2)));
+  let s=`<path d="M${cx} ${top-2}`;for(let i=0;i<=40;i++){const t=i/40;s+=`L${(cx+rad(t)*1.02).toFixed(1)} ${(top+t*(bot-top)).toFixed(1)}`}
+  for(let i=40;i>=0;i--){const t=i/40;s+=`L${(cx-rad(t)*1.02).toFixed(1)} ${(top+t*(bot-top)).toFixed(1)}`}s+='Z" fill="#2e1808"/>';
+  const dy=(bot-top)/(rows-.2),dth=Math.PI/5.5;
+  for(let j=0;j<rows;j++){const y=top+dy*(j+.45),t=(y-top)/(bot-top),r=rad(Math.min(t,.985));if(r<2)continue;
+    const off=(j%2)*dth/2,list=[];
+    for(let th=-Math.PI/2+off;th<=Math.PI/2+1e-6;th+=dth)list.push(th);
+    list.sort((a,b)=>Math.abs(b)-Math.abs(a));
+    for(const th of list){const c=Math.cos(th);if(c<.12)continue;
+      const x=cx+r*Math.sin(th),w=Math.max(2.2,r*dth*c*1.15),h=dy*1.35,k=1-c;
+      const lt=mix('#c88a4c','#5a3214',k*.85),dk=mix('#7a4519','#2e1808',k*.7);
+      const L=`${(x-w/2).toFixed(1)} ${y.toFixed(1)}`,Rr=`${(x+w/2).toFixed(1)} ${y.toFixed(1)}`,T=`${x.toFixed(1)} ${(y-h/2).toFixed(1)}`,B=`${x.toFixed(1)} ${(y+h/2).toFixed(1)}`;
+      s+=`<path d="M${L}L${T}L${Rr}Z" fill="${lt}"/><path d="M${L}L${B}L${Rr}Z" fill="${dk}"/><path d="M${L}L${T}L${Rr}L${B}Z" fill="none" stroke="#2a1405" stroke-width=".7"/><ellipse cx="${x.toFixed(1)}" cy="${(y+.4).toFixed(1)}" rx="${(w*.14).toFixed(1)}" ry="${(h*.1).toFixed(1)}" fill="#3a1d08"/>`}}
+  return s+'<path d="M47 114q3 4 8 2" stroke="#4a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>'};
+const DRAW={
+truck:`<rect x="20" y="58" width="44" height="7" rx="2" fill="#e9eef5"/><path d="M36 58L42 34L48 58Z" fill="#d9a35c"/><path d="M38 50l8-3M39 44l6-2" stroke="#b07a38" stroke-width="1"/><path d="M36 36q6-12 12 0q-1 4-6 4q-5 0-6-4z" fill="#fbf7f0"/><path d="M38 30q4-9 8 0q-1 3-4 3q-3 0-4-3z" fill="#fbf7f0"/><path d="M41 24q1-5 2 0z" fill="#fbf7f0"/><path d="M37 35q5-3 10 0M39 29q3-2 6 0" stroke="#d8d2c6" stroke-width="1" fill="none"/><path d="M4 64h62v40H4z" fill="#f7f8fb"/><path d="M66 70h16l12 14v20H66z" fill="#f7f8fb"/><path d="M70 74h11l9 10H70z" fill="#5d7fa8"/><path d="M72 75h4l-3 8h-3z" fill="#fff" opacity=".35"/><rect x="10" y="70" width="40" height="16" rx="2" fill="#2f3d55"/><rect x="10" y="84" width="40" height="3" fill="#c9ced6"/><path d="M14 72l8 0l-6 10h-4z" fill="#fff" opacity=".15"/><rect x="4" y="92" width="90" height="5" fill="#2d5fb3"/><rect x="4" y="97" width="90" height="2" fill="#d1202f"/><text x="30" y="80.5" font-family="Georgia,serif" font-size="6.5" font-style="italic" text-anchor="middle" fill="#f6e7c8">ice cream</text><rect x="2" y="104" width="96" height="4" rx="1" fill="#9aa3ad"/><circle cx="22" cy="106" r="9" fill="#1d1d1d"/><circle cx="22" cy="106" r="3.5" fill="#bfc5cc"/><circle cx="78" cy="106" r="9" fill="#1d1d1d"/><circle cx="78" cy="106" r="3.5" fill="#bfc5cc"/><rect x="88" y="88" width="6" height="4" fill="#f2c94c"/>`,
+whirlpool:`<defs><clipPath id="wp"><circle cx="50" cy="64" r="34"/></clipPath><radialGradient id="wpg" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#0d2b3a"/><stop offset=".55" stop-color="#1f5a6e"/><stop offset="1" stop-color="#5b9aa8"/></radialGradient></defs><circle cx="50" cy="64" r="34" fill="#9fc6cf"/><g clip-path="url(#wp)"><rect x="10" y="46" width="80" height="60" fill="url(#wpg)"/><rect x="10" y="26" width="80" height="22" fill="#c9dbe0"/><path d="M14 40q10-6 18-2q8-6 16 0" stroke="#8aa1a8" stroke-width="2" fill="none"/><g fill="none" stroke="#e8f4f6" stroke-linecap="round"><path d="M14 52C30 44 74 44 86 54C90 64 70 72 52 70C36 68 30 62 40 58C50 55 62 58 60 63C58 66 52 66 50 64" stroke-width="2.2"/><path d="M20 60C30 54 66 52 78 60C80 68 62 74 50 73" stroke-width="1.4" opacity=".7"/><path d="M18 70C34 80 70 80 84 70" stroke-width="1.2" opacity=".5"/></g><ellipse cx="50" cy="64" rx="5" ry="2" fill="#061820"/><g transform="rotate(-18 72 52)"><path d="M64 50h16l-3 4h-10z" fill="#7a4b2a"/><path d="M72 50v-9" stroke="#3a2a1a" stroke-width="1"/><path d="M72 42l6 7h-6z" fill="#f2ede2"/></g></g><circle cx="50" cy="64" r="34" fill="none" stroke="#dbe9ec" stroke-width="2"/><path d="M26 44a30 30 0 0 1 16-12" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/><path d="M24 96h52l6 20H18z" fill="#5a3418"/><path d="M24 96h52v4H24z" fill="#7a4a26"/>`,
+star:`<path d="M44 104l-8 12h28l-8-12z" fill="#3a2418"/><circle cx="50" cy="72" r="33" fill="#c9971f" stroke="#7a560c" stroke-width="2"/><circle cx="50" cy="72" r="27" fill="none" stroke="#f3d374" stroke-width="1.5"/><polygon points="50,46 56.5,63.1 74.7,64 60.5,75.4 65.3,93 50,83 34.7,93 39.5,75.4 25.3,64 43.5,63.1" fill="#eec04a" stroke="#7a560c" stroke-width="1.5"/><g fill="#eec04a" stroke="#7a560c" stroke-width="1.2"><circle cx="50" cy="44" r="3"/><circle cx="76" cy="63.5" r="3"/><circle cx="66.5" cy="95" r="3"/><circle cx="33.5" cy="95" r="3"/><circle cx="24" cy="63.5" r="3"/></g><path d="M50 54L56 70L50 80Z" fill="#fff" opacity=".25"/><rect x="31" y="68" width="38" height="9" rx="1" fill="#f5d77e" stroke="#7a560c"/><text x="50" y="75" font-family="Georgia,serif" font-weight="700" font-size="6.4" text-anchor="middle" fill="#5a3f08">SHERIFF</text><path d="M24 58a28 28 0 0 1 14-14" stroke="#fff4c4" stroke-width="2.4" fill="none" opacity=".8"/>`,
+miner:`<g fill="#141414"><path d="M8 116l6-10l10 2l4 8z"/><path d="M74 116l4-12l12-2l4 14z"/><path d="M84 116l4-6l8 6z" fill="#262626"/></g><path d="M78 106l6-2" stroke="#555" stroke-width="1.5"/><path d="M20 104Q18 56 50 52Q82 56 80 104Z" fill="#4a3a2a"/><path d="M28 96Q26 64 48 58" stroke="#fff" stroke-opacity=".12" stroke-width="5" fill="none"/><path d="M22 84Q50 76 78 84" stroke="#2e2419" stroke-width="2" fill="none"/><path d="M12 104Q50 114 88 104V108Q50 118 12 108Z" fill="#3a2d20"/><rect x="45" y="62" width="10" height="14" rx="2" fill="#8c6a2e"/><rect x="42" y="56" width="16" height="9" rx="2" fill="#a8823a"/><circle cx="50" cy="50" r="12" fill="#c9a24a" stroke="#7a5a1a" stroke-width="1.5"/><circle cx="50" cy="50" r="8" fill="#f3e3a8"/><circle cx="50" cy="50" r="3" fill="#fff8d8"/><path d="M44 44a8 8 0 0 1 6-3" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/>`,
+shotgun:`<rect x="16" y="110" width="68" height="6" rx="1" fill="#3a2418"/><g transform="translate(26 112) rotate(-62)"><path d="M0 2L8 0L36 5H46V12H36L8 18L0 17Z" fill="#7a4522" stroke="#4a2810" stroke-width="1"/><path d="M4 4L30 6" stroke="#a0683a" stroke-width="1.4"/><rect x="36" y="4" width="13" height="8" rx="1" fill="#5d6166"/><path d="M38 6l8 0M38 9l8 0" stroke="#888d92" stroke-width=".6"/><rect x="49" y="4.5" width="66" height="3" fill="#2f3236"/><rect x="49" y="7.8" width="66" height="3" fill="#25282b"/><path d="M49 5h66" stroke="#80868c" stroke-width=".6"/><path d="M50 11h24l-2 3H52z" fill="#7a4522" stroke="#4a2810" stroke-width=".8"/><path d="M38 12q4 6 9 0" stroke="#5d6166" stroke-width="1.4" fill="none"/><path d="M42 12l1 3" stroke="#2f3236" stroke-width="1.2"/></g>`,
+photo:`<rect x="20" y="14" width="60" height="102" rx="2" fill="#1d1d1d"/><rect x="25" y="19" width="50" height="92" fill="#f1eee6"/><rect x="30" y="25" width="40" height="36" fill="#a9a9a9"/><rect x="30" y="61" width="40" height="24" fill="#5c5c5c"/><path d="M30 63L70 57V61H30Z" fill="#3a3a3a"/><circle cx="54" cy="46" r="3" fill="#262626"/><path d="M52 49h4l1 9h-6z" fill="#262626"/><path d="M30 25h14L30 45z" fill="#fff" opacity=".2"/><rect x="34" y="93" width="32" height="2" fill="#bbb"/><rect x="39" y="99" width="22" height="2" fill="#ccc"/>`,
+gold:`<g stroke="#7d5a0e" stroke-width="1"><path d="M6 116h44l-6-16H12z" fill="#c8961e"/><path d="M50 116h44l-6-16H56z" fill="#c08d18"/><path d="M28 100h44l-6-16H34z" fill="#d5a42a"/></g><path d="M14 103h28M58 103h28M36 87h28" stroke="#f6d872" stroke-width="2"/><rect x="22" y="106" width="12" height="5" fill="#a87d14"/><rect x="66" y="106" width="12" height="5" fill="#a87d14"/><rect x="44" y="90" width="12" height="5" fill="#a87d14"/>`,
+bag:`<path d="M24 42h52l4 74H20z" fill="#c49a6c"/><path d="M24 44l8 72H20z" fill="#a37b4f"/><path d="M21 26h58l-3 18H24z" fill="#b0875a"/><path d="M22 34h56" stroke="#8f6a43" stroke-width="1"/><text x="54" y="84" font-family="'Comic Sans MS',cursive" font-size="12" fill="#5a3d22" text-anchor="middle" transform="rotate(-6 54 84)">Brian</text>`,
+rifle:`<rect x="4" y="66" width="92" height="50" rx="3" fill="#6a3b1e"/><rect x="10" y="72" width="80" height="30" fill="#3d1520"/><path d="M16 94L32 88L82 82L83 85L34 92L28 99Z" fill="#9b6a3a"/><path d="M34 88L86 81.5V83.5L34 90Z" fill="#6f7378"/><path d="M10 72h24L10 96z" fill="#fff" opacity=".12"/><rect x="34" y="105" width="32" height="8" fill="#c9a44a"/><text x="50" y="111" font-size="5.2" font-family="Georgia,serif" text-anchor="middle" fill="#4a3510">1 OF 1000</text>`,
+can:`<rect x="28" y="40" width="44" height="74" fill="#f4f4f0"/><ellipse cx="50" cy="114" rx="22" ry="4.5" fill="#dcdcd6"/><rect x="28" y="40" width="8" height="74" fill="#000" opacity=".07"/><rect x="62" y="40" width="3" height="74" fill="#fff"/><ellipse cx="50" cy="40" rx="22" ry="5" fill="#cfcfc9" stroke="#b5b5ae"/><text x="50" y="82" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#111">FOOD</text><text x="50" y="92" font-family="Arial,sans-serif" font-size="4.5" text-anchor="middle" fill="#333">NET WT 16 OZ</text>`,
+bike:`<g fill="none" stroke="#1d1d1d" stroke-width="4"><circle cx="24" cy="96" r="18"/><circle cx="78" cy="96" r="18"/></g><g stroke="#888" stroke-width=".8"><path d="M24 78v36M6 96h36M11 83l26 26M37 83l-26 26M78 78v36M60 96h36M65 83l26 26M91 83l-26 26"/></g><g fill="none" stroke="#d1202f" stroke-width="3.6" stroke-linejoin="round"><path d="M24 96L44 70L60 96Z"/><path d="M44 70H70L78 96M70 70L66 56"/></g><path d="M58 52l18 3" stroke="#eee" stroke-width="3.5" stroke-linecap="round"/><path d="M36 60h14" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M43 62v8" stroke="#888" stroke-width="2"/><circle cx="60" cy="96" r="4" fill="#bbb"/>`,
+helmet:`<path d="M14 100Q14 46 50 44Q86 46 86 100Z" fill="#5d6640"/><path d="M24 92Q22 58 48 52" stroke="#fff" stroke-opacity=".14" stroke-width="5" fill="none"/><path d="M20 70Q50 60 80 70M17 84Q50 74 83 84M36 50Q30 72 32 100M64 50Q70 72 68 100" stroke="#3f4529" stroke-width="1" fill="none"/><path d="M8 100Q50 110 92 100V104Q50 114 8 104Z" fill="#4b5233"/><path d="M22 104Q30 118 52 116" stroke="#5a3e24" stroke-width="2.5" fill="none"/>`,
+racket:`<g transform="rotate(-14 50 110)"><defs><clipPath id="rk"><ellipse cx="50" cy="38" rx="20" ry="28"/></clipPath></defs><g clip-path="url(#rk)" stroke="#e7dcc0" stroke-width=".8"><path d="M34 0v80M38 0v80M42 0v80M46 0v80M50 0v80M54 0v80M58 0v80M62 0v80M66 0v80M0 18h100M0 23h100M0 28h100M0 33h100M0 38h100M0 43h100M0 48h100M0 53h100M0 58h100"/></g><ellipse cx="50" cy="38" rx="21" ry="29" fill="none" stroke="#a8743d" stroke-width="5"/><path d="M40 64L47 78H53L60 64" fill="none" stroke="#a8743d" stroke-width="4"/><rect x="46" y="76" width="8" height="38" rx="2" fill="#5b3418"/><path d="M46 82l8 4M46 90l8 4M46 98l8 4M46 106l8 4" stroke="#3d220f" stroke-width="1"/></g><ellipse cx="74" cy="110" rx="17" ry="6" fill="none" stroke="#f4f2ec" stroke-width="6"/><ellipse cx="74" cy="110" rx="17" ry="6" fill="none" stroke="#c8202f" stroke-width="2"/>`,
+fan:`<defs><radialGradient id="kgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4dcae" stop-opacity=".35"/><stop offset="1" stop-color="#f4dcae" stop-opacity="0"/></radialGradient></defs><ellipse cx="64" cy="58" rx="46" ry="54" fill="url(#kgl)"/><g transform="translate(62 72) scale(1.35) translate(-50 -76)" fill="#000" opacity=".55"><path d="M40 60Q34 40 30 18Q38 36 47 56Z" /><path d="M60 60Q66 40 70 18Q62 36 53 56Z" /><path d="M24 74H76L83 94H17Z" /><path d="M31 74L16 64L20 82Z" /><path d="M69 74L84 64L80 82Z" /><path d="M30 75Q30 52 50 50Q70 52 70 75Z" /><circle cx="50" cy="60" r="4.5" /></g><rect x="47" y="92" width="6" height="18" fill="#5a3a22"/><rect x="28" y="108" width="44" height="8" rx="1" fill="#3a2418"/><path d="M40 60Q34 40 30 18Q38 36 47 56Z" fill="#d4a62a"/><path d="M60 60Q66 40 70 18Q62 36 53 56Z" fill="#d4a62a"/><path d="M24 74H76L83 94H17Z" fill="#2a2422"/><path d="M31 74L16 64L20 82Z" fill="#1b1b1b"/><path d="M69 74L84 64L80 82Z" fill="#1b1b1b"/><path d="M30 75Q30 52 50 50Q70 52 70 75Z" fill="#1b1b1b"/><circle cx="50" cy="60" r="4.5" fill="#d4a62a"/><path d="M34 72Q36 56 50 53M40 74Q42 60 50 55M60 74Q58 60 50 55M66 72Q64 56 50 53" stroke="#c9a24a" stroke-width=".8" fill="none"/><g stroke="#a3202a" stroke-width="1.6"><path d="M23 79H77M21 84H79M19 89H81"/></g><path d="M24 74H76" stroke="#c9a24a" stroke-width="1.4"/><path d="M36 70Q38 58 48 54" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none"/>`,
+cone:cone(),
+letters:`<g stroke="#c4b490" stroke-width="1"><rect x="14" y="94" width="72" height="22" fill="#efe6d2" transform="rotate(-4 50 105)"/><rect x="16" y="86" width="68" height="24" fill="#f6efdf" transform="rotate(3 50 98)"/><rect x="18" y="78" width="64" height="26" fill="#faf5ea"/></g><path d="M18 78L50 94L82 78" fill="none" stroke="#c4b490"/><rect x="70" y="81" width="8" height="10" fill="#b2283a"/><path d="M14 91H86" stroke="#8b1e2e" stroke-width="3"/><path d="M50 76V116" stroke="#8b1e2e" stroke-width="3"/><path d="M50 91q-14-12-12 2q2 6 12-2q14-12 12 2q-2 6-12-2" fill="#a3253a"/>`,
+cuffs:`<g fill="none" stroke-linecap="round"><circle cx="30" cy="92" r="17" stroke="#8d9399" stroke-width="6"/><circle cx="72" cy="96" r="17" stroke="#8d9399" stroke-width="6"/><circle cx="30" cy="92" r="17" stroke="#d5d9de" stroke-width="1.5" stroke-dasharray="20 90"/><circle cx="72" cy="96" r="17" stroke="#d5d9de" stroke-width="1.5" stroke-dasharray="20 90"/><g stroke="#9aa0a6" stroke-width="2.5"><ellipse cx="46" cy="76" rx="4" ry="2.5"/><ellipse cx="52" cy="78" rx="2.5" ry="4"/><ellipse cx="58" cy="81" rx="4" ry="2.5"/></g></g><rect x="38" y="70" width="9" height="12" rx="1" fill="#6f757b"/><rect x="56" y="78" width="9" height="12" rx="1" fill="#6f757b"/>`,
+brick:`<path d="M8 84L22 72H74L60 84Z" fill="#f4f1ea"/><path d="M60 84L74 72V102L60 114Z" fill="#d6d0c4"/><rect x="8" y="84" width="52" height="30" fill="#ebe6dc"/><g fill="#c9a24e" fill-opacity=".75"><path d="M24 84h8v30h-8z"/><path d="M29 72h8l-8 12h-8z"/><path d="M8 96h52v6H8z"/><path d="M60 96l14-14v6l-14 14z"/></g><path d="M12 88l10 0M12 108q16-4 30 2" stroke="#fff" stroke-width="2" opacity=".8" fill="none"/><ellipse cx="47" cy="90" rx="9" ry="4.5" fill="none" stroke="#b3202c" stroke-width="1.2" transform="rotate(-8 47 90)"/><text x="47" y="92" font-family="Arial,sans-serif" font-weight="700" font-size="5" text-anchor="middle" fill="#b3202c" transform="rotate(-8 47 90)">1 KG</text><path d="M70 100h22v16H70z" fill="#e8eef2" fill-opacity=".35" stroke="#c9d3da" stroke-width="1"/><path d="M71 108q10-4 20 0v7H71z" fill="#f7f7f5"/><path d="M70 103h22" stroke="#c23040" stroke-width="1.6"/><path d="M73 101v13" stroke="#fff" stroke-width="1.2" opacity=".7"/>`,
+shoes:`<g transform="translate(38 116) rotate(-5) scale(1.2 1.2) translate(0 -46)"><path d="M-8 12C-16 20-18 34-22 40Q-25 46-19 46" stroke="#b00d28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-9 4Q-9-3 0-3Q9-3 9 4L7.5 37Q6.5 46 0 46Q-6.5 46-7.5 37Z" fill="#a50d24" stroke="#5e0714" stroke-width="1"/><ellipse cx="0" cy="12" rx="6" ry="11" fill="#f6c7cc" stroke="#7d0a1c" stroke-width="1"/><path d="M-5.5 8Q0 2 5.5 8" stroke="#d99aa2" stroke-width="2" fill="none"/><path d="M-3.5 43L0 37L3.5 43M-5.5 39L0 34L5.5 39" stroke="#7d0a1c" stroke-width=".7" fill="none"/><path d="M-7 26Q-6.5 34-5.5 40" stroke="#ff8a98" stroke-width="1.8" fill="none" opacity=".8"/><path d="M-4.5 45.6H4.5" stroke="#3a0610" stroke-width="1.6"/><path d="M8 12C12 22 6 30 10 38Q14 46 22 46" stroke="#b00d28" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><g transform="translate(62 116) rotate(5) scale(-1.2 1.2) translate(0 -46)"><path d="M-8 12C-16 20-18 34-22 40Q-25 46-19 46" stroke="#e0263f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-9 4Q-9-3 0-3Q9-3 9 4L7.5 37Q6.5 46 0 46Q-6.5 46-7.5 37Z" fill="#c8102e" stroke="#5e0714" stroke-width="1"/><ellipse cx="0" cy="12" rx="6" ry="11" fill="#f6c7cc" stroke="#7d0a1c" stroke-width="1"/><path d="M-5.5 8Q0 2 5.5 8" stroke="#d99aa2" stroke-width="2" fill="none"/><path d="M-3.5 43L0 37L3.5 43M-5.5 39L0 34L5.5 39" stroke="#7d0a1c" stroke-width=".7" fill="none"/><path d="M-7 26Q-6.5 34-5.5 40" stroke="#ff8a98" stroke-width="1.8" fill="none" opacity=".8"/><path d="M-4.5 45.6H4.5" stroke="#3a0610" stroke-width="1.6"/><path d="M8 12C12 22 6 30 10 38Q14 46 22 46" stroke="#e0263f" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`,
+daisies:`<g stroke="#4c7a2a" stroke-width="2" fill="none"><path d="M48 76Q40 50 30 34M50 76Q52 46 52 22M52 76Q62 54 72 40M49 76Q46 62 42 54"/><path d="M38 52q-8-2-10 4M60 50q8-4 10 2" stroke-width="1.5"/></g>${daisy(30,34,9)}${daisy(52,22,10)}${daisy(72,40,8.5)}${daisy(42,54,7)}<path d="M38 116H62L66 88Q60 82 58 74H42Q40 82 34 88Z" fill="#a8d0da" fill-opacity=".55" stroke="#86afba" stroke-width="1.5"/><path d="M40 88q2 12 2 24" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`,
+polish:`<rect x="58" y="94" width="34" height="22" fill="#c4402f"/><rect x="58" y="94" width="34" height="6" fill="#e9d9b0"/><rect x="88" y="94" width="4" height="22" fill="#5b3a2c"/><path d="M62 92l26-18" stroke="#e2c79a" stroke-width="2.2"/><circle cx="88.5" cy="73.5" r="2.6" fill="#7a1d18"/><rect x="10" y="98" width="48" height="12" fill="#1a1a1a"/><ellipse cx="34" cy="110" rx="24" ry="6" fill="#111"/><ellipse cx="34" cy="98" rx="24" ry="7" fill="#2b2b2b"/><ellipse cx="34" cy="98" rx="15" ry="4" fill="#c9a227"/><ellipse cx="34" cy="98" rx="8" ry="2" fill="#1a1a1a"/>`,
+cash:`<g stroke="#7f8f69" stroke-width="1"><rect x="10" y="104" width="80" height="12" fill="#a9b792"/><rect x="12" y="94" width="78" height="12" fill="#b4c19c" transform="rotate(-2 50 100)"/><rect x="10" y="84" width="80" height="12" fill="#adbb95" transform="rotate(1.5 50 90)"/><rect x="12" y="72" width="78" height="14" fill="#c2cdaa"/></g><ellipse cx="30" cy="79" rx="7" ry="5" fill="#9aab80"/><rect x="40" y="70" width="16" height="48" fill="#f1e6c8"/><text x="48" y="99" font-family="Georgia,serif" font-size="5" text-anchor="middle" fill="#5a4a24" transform="rotate(-90 48 94)">$93,000</text>`,
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rowsEl=$('#wtf-prop-rows'),touch=matchMedia('(hover:none)').matches;
+let sel=null;
+const item=e=>`<a class="wtf-prop-it${sel===e.spine?' sel':''}" href="${esc(e.link)}" data-spine="${e.spine}" aria-label="${esc(e.title)} (${e.year}), Criterion spine ${e.spine}. Listen to the episode.">
+  <svg viewBox="0 0 100 120" aria-hidden="true">${DRAW[e.obj]||''}</svg>
+  <span class="wtf-prop-tag${e.bonus?' bonus':''}">#${e.spine}${e.bonus?' · bonus':''}</span></a>`;
+function render(){
+  const w=rowsEl.clientWidth||900,iw=innerWidth<=600?92:116;
+  const per=Math.max(2,Math.floor((w-24)/iw)),out=[];
+  for(let i=0;i<EPS.length;i+=per)out.push(`<div class="wtf-prop-row">${EPS.slice(i,i+per).map(item).join('')}</div><div class="wtf-prop-board"></div>`);
+  rowsEl.innerHTML=out.join('');
+}
+function show(e){
+  $('#wtf-prop-no').innerHTML=`<small>${e.bonus?'Bonus':'Episode '+e.ep}</small>#${e.spine}`;
+  $('#wtf-prop-title').textContent=e.title;
+  $('#wtf-prop-meta').textContent=`${e.year} · ${e.dir} · with ${e.guest}`;
+  const go=$('#wtf-prop-go');go.href=e.link;go.hidden=false;
+}
+const bySp=s=>EPS.find(e=>e.spine===+s);
+rowsEl.addEventListener('mouseover',ev=>{const a=ev.target.closest('.wtf-prop-it');if(a)show(bySp(a.dataset.spine))});
+rowsEl.addEventListener('focusin',ev=>{const a=ev.target.closest('.wtf-prop-it');if(a)show(bySp(a.dataset.spine))});
+rowsEl.addEventListener('click',ev=>{const a=ev.target.closest('.wtf-prop-it');if(!a)return;
+  // On touch screens, the first tap reads the placard; the second tap opens the episode.
+  if(touch&&sel!==+a.dataset.spine){ev.preventDefault();sel=+a.dataset.spine;
+    document.querySelectorAll('.wtf-prop-it.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');show(bySp(sel))}});
+const full=EPS.filter(e=>!e.bonus).length,bonus=EPS.length-full;
+$('#wtf-prop-count').textContent=`${full} episodes${bonus?` and ${bonus} bonus`:''} on the shelf.${touch?' Tap once to read, twice to listen.':''}`;
+let lastW=0;const ro=new ResizeObserver(()=>{const w=rowsEl.clientWidth;if(Math.abs(w-lastW)>4){lastW=w;render()}});ro.observe(rowsEl);
+render();
 })();
 </script>
 </body>
