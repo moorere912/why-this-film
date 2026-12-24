@@ -91,13 +91,7 @@ a{color:inherit}
 .wtf-flip{position:absolute;bottom:0;left:0;width:100%;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform .55s ease-out;z-index:2}
 .wtf-spine.covered:hover .wtf-flip,
 .wtf-spine.covered:focus-within .wtf-flip,
-.wtf-spine.covered.flipped .wtf-flip{transform:translateX(52px) translateZ(46px) rotateY(-180deg);z-index:30}
-/* Spines near the right edge of the viewport flip toward the left instead, so the cover never drifts off-screen */
-.wtf-spine.covered.flip-left .wtf-flip{transform-origin:right center}
-.wtf-spine.covered.flip-left:hover .wtf-flip,
-.wtf-spine.covered.flip-left:focus-within .wtf-flip,
-.wtf-spine.covered.flip-left.flipped .wtf-flip{transform:translateX(-52px) translateZ(46px) rotateY(180deg)}
-.wtf-spine.covered.flip-left .wtf-flip-back{left:0;right:auto;transform:rotateY(180deg)}
+.wtf-spine.covered.flipped .wtf-flip{transform:translateX(calc(52px - var(--nudge,0px))) translateZ(46px) rotateY(-180deg);z-index:30}
 .wtf-flip-face{position:absolute;left:0;bottom:0;height:100%;backface-visibility:hidden;border-radius:2px 2px 0 0;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .wtf-flip-front{width:100%;background:#C9A84C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .wtf-flip-back{width:166px;height:auto;bottom:0;left:auto;right:0;background:#1a1a1a;transform:rotateY(-180deg);box-shadow:0 18px 44px rgba(0,0,0,.4);display:flex;flex-direction:column;text-align:left}
@@ -341,25 +335,21 @@ a{color:inherit}
   });
 })();
 
-// Shelf spines: spines sitting near the right edge of the viewport would push
-// their flipped-out cover off-screen, so check each spine's position and have
-// it flip toward the left instead, keeping the cover fully visible.
-(function spineFlipDirection() {
+// Shelf spines: every cover opens to the right. If one would run off the edge of
+// the screen, slide it back just far enough to stay visible.
+(function spineFlipNudge() {
   var spines = document.querySelectorAll('.wtf-spine.covered');
-  var CARD_WIDTH = 166;   // matches .wtf-flip-back width
-  var REACH = 52;         // matches the translateX distance in CSS
-  var BUFFER = 24;        // a little breathing room
+  var CARD_REACH = 182; // how far the opened cover extends past the spine's right edge
 
-  function updateDirection(spine) {
-    var rect = spine.getBoundingClientRect();
-    var wouldOverflowRight = rect.right + REACH + CARD_WIDTH + BUFFER > window.innerWidth;
-    spine.classList.toggle('flip-left', wouldOverflowRight);
+  function update(spine) {
+    var over = spine.getBoundingClientRect().right + CARD_REACH + 12 - document.documentElement.clientWidth;
+    spine.style.setProperty('--nudge', Math.max(0, over) + 'px');
   }
 
   spines.forEach(function (spine) {
-    spine.addEventListener('mouseenter', function () { updateDirection(spine); });
-    spine.addEventListener('focus', function () { updateDirection(spine); });
-    spine.addEventListener('touchstart', function () { updateDirection(spine); }, { passive: true });
+    spine.addEventListener('mouseenter', function () { update(spine); });
+    spine.addEventListener('focus', function () { update(spine); });
+    spine.addEventListener('touchstart', function () { update(spine); }, { passive: true });
   });
 })();
 
